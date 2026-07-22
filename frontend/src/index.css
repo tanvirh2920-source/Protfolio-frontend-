@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+/* ─── Design System Theme ────────────────────────────────── */
+@theme {
+  --color-primary: #6366f1;
+  --color-primary-light: #818cf8;
+  --color-primary-dark: #4f46e5;
+  --color-secondary: #8b5cf6;
+  --color-accent: #06b6d4;
+  --color-accent-light: #22d3ee;
+  --color-dark: #0a0a0a;
+  --color-dark-lighter: #111111;
+  --color-dark-card: #141414;
+  --color-surface: rgba(255, 255, 255, 0.05);
+  --color-surface-hover: rgba(255, 255, 255, 0.1);
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-hover: rgba(255, 255, 255, 0.2);
+  --color-admin-accent: #f59e0b;
+  --color-admin-accent-light: #fbbf24;
+  --color-success: #10b981;
+  --color-error: #ef4444;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-in-up: fadeInUp 0.6s ease-out forwards;
+  --animate-fade-in: fadeIn 0.5s ease-out forwards;
+  --animate-slide-in: slideIn 0.3s ease-out forwards;
+  --animate-shimmer: shimmer 2s infinite linear;
+  --animate-gradient: gradientShift 3s ease infinite;
+  --animate-pulse-glow: pulseGlow 2s ease-in-out infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+}
+
+/* ─── Keyframe Animations ────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-15px) rotate(2deg); }
+  66% { transform: translateY(8px) rotate(-1deg); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.35);
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Base Styles ────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #f1f5f9;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.4);
+  color: #ffffff;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0f23;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.6);
+}
+
+/* ─── Utility Classes ────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4, #6366f1);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 3s ease infinite;
+}
+
+.section-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.section-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Generic reveal — used by Skills, Projects, Contact */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+  border-radius: 8px;
+}
+
+/* ─── Link Hover Underline ───────────────────────────────── */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  transition: width 0.3s ease;
+  border-radius: 1px;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ─── Admin Panel Styles ─────────────────────────────────── */
+.admin-sidebar-link {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.admin-sidebar-link.active {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+  border-right: 3px solid #f59e0b;
+}
+
+/* ─── Global animated background keyframes ──────────────────── */
+@keyframes bgOrb1 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  25%     { transform: translate(80px, 60px) scale(1.1); }
+  50%     { transform: translate(40px, 120px) scale(0.95); }
+  75%     { transform: translate(-40px, 50px) scale(1.05); }
+}
+@keyframes bgOrb2 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  25%     { transform: translate(-70px,-50px) scale(1.08); }
+  50%     { transform: translate(-120px,-20px) scale(0.92); }
+  75%     { transform: translate(-30px,-80px) scale(1.04); }
+}
+@keyframes bgOrb3 {
+  0%,100% { transform: translate(-50%,-50%) scale(1); }
+  33%     { transform: translate(-50%,-50%) scale(1.3); }
+  66%     { transform: translate(-50%,-50%) scale(0.85); }
+}
+@keyframes bgOrb4 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50%     { transform: translate(100px,-80px) scale(1.15); }
+}
+@keyframes bgDot {
+  0%,100% { transform: translateY(0);    opacity: 0.3; }
+  50%     { transform: translateY(-20px); opacity: 0.8; }
+}
+
+/* ─── Hero scroll-triggered animations (repeats on every scroll) ── */
+.hero-animate {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.hero-animate.hero-run.hero-d1 { animation: fadeIn   0.5s ease-out 0.10s forwards; }
+.hero-animate.hero-run.hero-d2 { animation: fadeInUp 0.6s ease-out 0.20s forwards; }
+.hero-animate.hero-run.hero-d3 { animation: fadeInUp 0.6s ease-out 0.35s forwards; }
+.hero-animate.hero-run.hero-d4 { animation: fadeInUp 0.6s ease-out 0.50s forwards; }
+.hero-animate.hero-run.hero-d5 { animation: fadeInUp 0.6s ease-out 0.65s forwards; }
+.hero-animate.hero-run.hero-d6 { animation: fadeInUp 0.6s ease-out 0.80s forwards; }
+
+/* ─── Hero background orb animations ───────────────────────── */
+@keyframes heroOrb1 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33%     { transform: translate(60px, 40px) scale(1.1); }
+  66%     { transform: translate(-30px, 60px) scale(0.95); }
+}
+@keyframes heroOrb2 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33%     { transform: translate(-50px,-40px) scale(1.08); }
+  66%     { transform: translate(40px,-20px) scale(0.97); }
+}
+@keyframes heroOrb3 {
+  0%,100% { transform: translate(-50%,-50%) scale(1); }
+  50%     { transform: translate(-50%,-50%) scale(1.2); }
+}
+@keyframes heroDot {
+  0%,100% { transform: translateY(0px);   opacity: 0.4; }
+  50%     { transform: translateY(-18px); opacity: 1;   }
+}
+
+/* ─── Tech Stack marquee animations ──────────────────────────── */
+@keyframes marqueeLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.marquee-left {
+  animation: marqueeLeft var(--duration, 35s) linear infinite;
+}
+
+.marquee-right {
+  animation: marqueeRight var(--duration, 40s) linear infinite;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Pause marquee on hover */
+.marquee-mask:hover .marquee-left,
+.marquee-mask:hover .marquee-right {
+  animation-play-state: paused;
+}
